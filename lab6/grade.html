@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Grade Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Student Grade Calculator</h2>
+    <form name="gradeForm" onsubmit="return checkMark()"> <!-- Error 1 (grade.html, Line 9): Added 'return' before checkMark() so the form does not refresh and clear the result -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br>
+        <label for="mark">Mark (0-100): </label>
+        <input type="text" id="mark" name="mark"><br>
+        <button type="submit">Check Grade</button>
+    </form>
+    <p id="result"></p>
+    <button onclick="showTable()">Show Grade Table</button> <!-- Error 2 (grade.html, Line 17): Fixed function name casing from 'showtable()' to 'showTable()' -->
+    <div id="tableContainer"></div>
+    <script src="grade.js"></script> <!-- Error 3 (grade.html, Line 19): Fixed script filename from 'grades.js' to 'grade.js' -->
+</body>
+</html>

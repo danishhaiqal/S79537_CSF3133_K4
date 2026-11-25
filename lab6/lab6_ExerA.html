@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock, Paper, Scissors</title>
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Rock, Paper, Scissors</h1>
+        <p>Enter your name, click Start Game, then choose Rock, Paper or Scissors.</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <label for="playerName">Your name:</label>
+            <input type="text" id="playerName" placeholder="Enter your name">
+            <button type="button" onclick="startGame()">Start Game</button>
+            <p id="welcomeMsg"></p>
+        </section>
+
+        <section class="card">
+            <div class="controls">
+                <button type="button" onclick="playRound('rock')">Rock</button>
+                <button type="button" onclick="playRound('paper')">Paper</button>
+                <button type="button" onclick="playRound('scissors')">Scissors</button>
+            </div>
+
+            <div class="arena">
+                <div class="choice-box">
+                    <h3>You</h3>
+                    <!-- Updated to .webp to match rock.webp -->
+                    <img id="playerImg" src="rock.webp" alt="Player Choice">
+                </div>
+                <div class="vs">VS</div>
+                <div class="choice-box">
+                    <h3>Computer</h3>
+                    <!-- Updated to .webp to match rock.webp -->
+                    <img id="computerImg" src="rock.webp" alt="Computer Choice">
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <p id="result"></p>
+            <div class="scoreboard">
+                <span>Wins: <strong id="wins">0</strong></span>
+                <span>Losses: <strong id="losses">0</strong></span>
+                <span>Draws: <strong id="draws">0</strong></span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>History</h2>
+            <table id="history">
+                <thead>
+                    <tr>
+                        <th>Round</th>
+                        <th>You</th>
+                        <th>Computer</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                </tbody>
+            </table>
+
+            <div class="summary-controls">
+                <button type="button" onclick="showSummary()">Show Summary</button>
+                <button type="button" onclick="resetGame()">Reset</button>
+            </div>
+            <p id="summaryText"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p id="startTime"></p>
+        <p>&copy; 2026 Computer Science Club</p>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
